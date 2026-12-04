@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | LeLana Beauty Lounge</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <!-- القائمة الجانبية -->
+    <aside class="admin-sidebar">
+      <div>
+        <a href="admin.html" class="admin-sidebar-brand">
+          <img src="assets/images/logo.jpg" alt="LeLana Logo" onerror="this.onerror=null; this.src='assets/images/lelana-logo.jpg';">
+          <span>لوحة التحكم</span>
+        </a>
+        <ul class="admin-nav-links">
+          <li><a href="#" onclick="switchTab('dashboard'); return false;" class="admin-nav-link active" id="nav-dashboard">📊 نظرة عامة</a></li>
+          <li><a href="#" onclick="switchTab('bookings'); return false;" class="admin-nav-link" id="nav-bookings">📅 إدارة الحجوزات</a></li>
+          <li><a href="#" onclick="switchTab('services'); return false;" class="admin-nav-link" id="nav-services">✨ الخدمات والأسعار</a></li>
+          <li><a href="#" onclick="switchTab('staff'); return false;" class="admin-nav-link" id="nav-staff">👩‍🦰 المختصات والدوام</a></li>
+          <li><a href="#" onclick="switchTab('settings'); return false;" class="admin-nav-link" id="nav-settings">⚙️ إعدادات الصالون</a></li>
+          <li><a href="index.html" class="admin-nav-link" target="_blank">🌐 زيارة الموقع الرئيسي</a></li>
+        </ul>
+      </div>
+      <div>
+        <button type="button" class="action-btn reject" style="width: 100%; text-align: center;" onclick="alert('تم تسجيل الخروج بنجاح'); window.location.href='index.html';">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي المتغير -->
+    <main class="admin-main-content" id="admin-main-container">
+      <!-- سيتم تحميل المحتوى هنا ديناميكياً -->
+    </main>
+  </div>
+
+  <!-- ملفات الجافاسكريبت الأساسية -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      switchTab('dashboard');
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.admin-nav-link').forEach(l => l.classList.remove('active'));
+      const activeLink = document.getElementById('nav-' + tabName);
+      if (activeLink) activeLink.classList.add('active');
+
+      const container = document.getElementById('admin-main-container');
+      if (!container) return;
+
+      if (tabName === 'dashboard') {
+        container.innerHTML = `
+          <header class="admin-header">
+            <h1>نظرة عامة على الصالون</h1>
+            <div style="font-weight: 600; color: var(--color-primary);">مرحباً بك، المدير</div>
+          </header>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>إجمالي الحجوزات</h3>
+              <div id="stat-total-bookings" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>الحجوزات المعلقة</h3>
+              <div id="stat-pending-bookings" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <h3>إيرادات اليوم التقديرية</h3>
+              <div id="stat-daily-revenue" class="stat-value">0 ر.ي</div>
+            </div>
+            <div class="stat-card">
+              <h3>الخدمات النشطة</h3>
+              <div id="stat-active-services" class="stat-value">0</div>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2 class="admin-card-title">إدارة الحجوزات الواردة</h2>
+            <div style="overflow-x: auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الرقم المرجعي</th>
+                    <th>العميلة</th>
+                    <th>رقم الهاتف</th>
+                    <th>الخدمة والمختصة</th>
+                    <th>التاريخ والوقت</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bookings-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        renderDashboardData();
+      } 
+      else if (tabName === 'bookings') {
+        container.innerHTML = `
+          <header class="admin-header">
+            <h1>سجل وحجوزات الصالون الكاملة</h1>
+          </header>
+          <div class="admin-card">
+            <div style="overflow-x: auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الرقم المرجعي</th>
+                    <th>العميلة</th>
+                    <th>رقم الهاتف</th>
+                    <th>الخدمة والمختصة</th>
+                    <th>التاريخ والوقت</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-all-bookings-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        renderBookingsTableBody('admin-all-bookings-table-body');
+      }
+      else if (tabName === 'services') {
+        container.innerHTML = `
+          <header class="admin-header">
+            <h1>إدارة الخدمات والأسعار</h1>
+            <button type="button" class="btn-primary" onclick="openAddServiceModal()">+ إضافة خدمة جديدة</button>
+          </header>
+          <div class="admin-card">
+            <div style="overflow-x: auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>اسم الخدمة</th>
+                    <th>التصنيف</th>
+                    <th>المدة</th>
+                    <th>السعر</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-services-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        renderServicesTable();
+      }
+      else if (tabName === 'staff') {
+        container.innerHTML = `
+          <header class="admin-header">
+            <h1>إدارة المختصات وخبيرات التجميل</h1>
+            <button type="button" class="btn-primary" onclick="openAddStaffModal()">+ إضافة مختصة جديدة</button>
+          </header>
+          <div class="admin-card">
+            <div style="overflow-x: auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>اسم المختصة</th>
+                    <th>المسمى الوظيفي</th>
+                    <th>ساعات الدوام</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-staff-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        renderStaffTable();
+      }
+      else if (tabName === 'settings') {
+        container.innerHTML = `
+          <header class="admin-header">
+            <h1>إعدادات الصالون ورقم الواتساب</h1>
+          </header>
+          <div class="admin-card" style="max-width: 600px;">
+            <h2 class="admin-card-title">تغيير رقم استقبال الحجوزات (واتساب)</h2>
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600;">رقم هاتف الواتساب (مع رمز الدولة بدون علامة +):</label>
+              <input type="text" id="salon-whatsapp-input" value="${window.LeLanaStore.settings.whatsapp || ''}" style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem; direction: ltr; text-align: right;" placeholder="967770000000">
+            </div>
+            <button type="button" class="btn-primary" onclick="saveSalonSettings()">حفظ التغييرات</button>
+          </div>
+        `;
+      }
+    }
+
+    function saveSalonSettings() {
+      const newWhatsapp = document.getElementById('salon-whatsapp-input').value.trim();
+      if (!newWhatsapp || newWhatsapp.length < 8) {
+        alert('يُرجى إدخال رقم واتساب صحيح.');
+        return;
+      }
+      window.LeLanaStore.settings.whatsapp = newWhatsapp;
+      if (typeof window.saveLeLanaStore === 'function') {
+        window.saveLeLanaStore();
+      }
+      alert('تم تحديث وحفظ رقم الواتساب بنجاح!');
+    }
+
+    function renderDashboardData() {
+      const store = window.LeLanaStore;
+      if (!store) return;
+
+      document.getElementById('stat-total-bookings').textContent = store.bookings.length;
+      document.getElementById('stat-pending-bookings').textContent = store.bookings.filter(b => b.status === 'pending').length;
+      
+      const todayStr = new Date().toISOString().split('T')[0];
+      const todayRevenue = store.bookings
+        .filter(b => b.date === todayStr && b.status !== 'cancelled' && b.status !== 'rejected')
+        .reduce((sum, b) => sum + b.price, 0);
+
+      document.getElementById('stat-daily-revenue').textContent = LeLanaUtils.formatCurrency(todayRevenue);
+      document.getElementById('stat-active-services').textContent = store.services.filter(s => s.is_active !== false).length;
+
+      renderBookingsTableBody('admin-bookings-table-body');
+    }
+
+    function renderBookingsTableBody(elementId) {
+      const store = window.LeLanaStore;
+      const tbody = document.getElementById(elementId);
+      if (!tbody) return;
+
+      if (!store.bookings || store.bookings.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--color-text-light); padding: 30px;">لا توجد حجوزات مسجلة حتى الآن.</td></tr>`;
+        return;
+      }
+
+      const statusMap = {
+        pending: { text: 'قيد التأكيد', cls: 'status-pending' },
+        confirmed: { text: 'مؤكد', cls: 'status-confirmed' },
+        cancelled: { text: 'ملغي', cls: 'status-cancelled' },
+        rejected: { text: 'مرفوض', cls: 'status-cancelled' },
+        completed: { text: 'مكتمل', cls: 'status-confirmed' }
+      };
+
+      tbody.innerHTML = store.bookings.map(b => {
+        const st = statusMap[b.status] || statusMap.pending;
+        return `
+          <tr>
+            <td><strong style="font-family: monospace;">${b.referenceCode}</strong></td>
+            <td>${b.customerName}</td>
+            <td dir="ltr">${b.customerPhone}</td>
+            <td>${b.serviceName}<br><small style="color: var(--color-text-light);">مع: ${b.staffName}</small></td>
+            <td>${b.date}<br><small>${LeLanaUtils.formatTime12Ar(b.startTime)}</small></td>
+            <td><span class="status-pill ${st.cls}">${st.text}</span></td>
+            <td>
+              ${b.status === 'pending' ? `
+                <button type="button" class="action-btn approve" onclick="updateBookingStatus(${b.id}, 'confirmed')">قبول</button>
+                <button type="button" class="action-btn reject" onclick="updateBookingStatus(${b.id}, 'rejected')">رفض</button>
+              ` : `
+                <button type="button" class="action-btn" onclick="updateBookingStatus(${b.id}, 'pending')">إعادة تعليق</button>
+              `}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateBookingStatus(bookingId, newStatus) {
+      const booking = window.LeLanaStore.bookings.find(b => b.id === bookingId);
+      if (booking) {
+        booking.status = newStatus;
+        if (typeof window.saveLeLanaStore === 'function') window.saveLeLanaStore();
+        if (document.getElementById('admin-bookings-table-body')) {
+          renderDashboardData();
+        } else {
+          renderBookingsTableBody('admin-all-bookings-table-body');
+        }
+      }
+    }
+
+    function renderServicesTable() {
+      const store = window.LeLanaStore;
+      const tbody = document.getElementById('admin-services-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = store.services.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong><br><small style="color: var(--color-text-light);">${s.description || ''}</small></td>
+          <td>${s.category}</td>
+          <td>${s.duration} دقيقة</td>
+          <td>${LeLanaUtils.formatCurrency(s.price)}</td>
+          <td><span class="status-pill ${s.is_active !== false ? 'status-confirmed' : 'status-cancelled'}">${s.is_active !== false ? 'نشطة' : 'متوقفة'}</span></td>
+          <td>
+            <button type="button" class="action-btn" onclick="toggleServiceStatus(${s.id})">${s.is_active !== false ? 'إيقاف' : 'تفعيل'}</button>
+            <button type="button" class="action-btn reject" onclick="deleteService(${s.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleServiceStatus(serviceId) {
+      const s = window.LeLanaStore.services.find(item => item.id === serviceId);
+      if (s) {
+        s.is_active = s.is_active === false ? true : false;
+        if (typeof window.saveLeLanaStore === 'function') window.saveLeLanaStore();
+        renderServicesTable();
+      }
+    }
+
+    function deleteService(serviceId) {
+      if (confirm('هل أنت متأكد من حذف هذه الخدمة نهائياً؟')) {
+        window.LeLanaStore.services = window.LeLanaStore.services.filter(item => item.id !== serviceId);
+        if (typeof window.saveLeLanaStore === 'function') window.saveLeLanaStore();
+        renderServicesTable();
+      }
+    }
+
+    function openAddServiceModal() {
+      const name = prompt('أدخل اسم الخدمة الجديدة:');
+      if (!name) return;
+      const category = prompt('أدخل التصنيف (مثال: الشعر، البشرة):') || 'عام';
+      const price = Number(prompt('أدخل السعر بالريال:') || 10000);
+      const duration = Number(prompt('أدخل المدة بالدقائق:') || 45);
+      const description = prompt('أدخل وصفاً قصيراً للخدمة:') || '';
+
+      const newSrv = {
+        id: Date.now(),
+        name,
+        category,
+        price,
+        duration,
+        description,
+        is_active: true
+      };
+
+      window.LeLanaStore.services.push(newSrv);
+      if (typeof window.saveLeLanaStore === 'function') window.saveLeLanaStore();
+      renderServicesTable();
+      alert('تم إضافة وحفظ الخدمة بنجاح!');
+    }
+
+    function renderStaffTable() {
+      const store = window.LeLanaStore;
+      const tbody = document.getElementById('admin-staff-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = store.staff.map(st => `
+        <tr>
+          <td><strong>${st.name}</strong></td>
+          <td>${st.title}</td>
+          <td>${LeLanaUtils.formatTime12Ar(st.workStart)} - ${LeLanaUtils.formatTime12Ar(st.workEnd)}</td>
+          <td>
+            <button type="button" class="action-btn reject" onclick="deleteStaff(${st.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteStaff(staffId) {
+      if (confirm('هل أنت متأكد من حذف هذه المختصة؟')) {
+        window.LeLanaStore.staff = window.LeLanaStore.staff.filter(item => item.id !== staffId);
+        if (typeof window.saveLeLanaStore === 'function') window.saveLeLanaStore();
+        renderStaffTable();
+      }
+    }
+
+    function openAddStaffModal() {
+      const store = window.LeLanaStore;
+      const name = prompt('أدخل اسم المختصة الجديدة:');
+      if (!name) return;
+      const title = prompt('أدخل المسمى الوظيفي (مثال: أخصائية شعر وبشرة):') || 'خبيرة تجميل';
+
+      if (!store.services || store.services.length === 0) {
+        alert('لا توجد خدمات مضافة حالياً. أضف خدمات أولاً.');
+        return;
+      }
+
+      let servicesListText = 'اختر رقم الخدمة/الخدمات التي تقدمها المختصة (افصل بينها بفواصل مثل: 1,2):\n\n';
+      store.services.forEach((srv, index) => {
+        servicesListText += `${index + 1}. ${srv.name} (ID: ${srv.id})\n`;
+      });
+
+      const selectedInput = prompt(servicesListText);
+      if (!selectedInput) return;
+
+      const selectedIndexes = selectedInput.split(',').map(s => Number(s.trim()) - 1);
+      const assignedServiceIds = [];
+
+      selectedIndexes.forEach(idx => {
+        if (store.services[idx]) {
+          assignedServiceIds.push(store.services[idx].id);
+        }
+      });
+
+      if (assignedServiceIds.length === 0) {
+        alert('لم يتم اختيار أي خدمة صحيحة. تم إلغاء الإضافة.');
+        return;
+      }
+
+      const workStart = prompt('أدخل وقت بداية الدوام (مثال: 10:00):') || '10:00';
+      const workEnd = prompt('أدخل وقت نهاية الدوام (مثال: 22:00):') || '22:00';
+
+      const newSt = {
+        id: Date.now(),
+        name,
+        title,
+        serviceIds: assignedServiceIds,
+        workStart,
+        workEnd,
+        offDays: [5]
+      };
+
+      store.staff.push(newSt);
+      if (typeof window.saveLeLanaStore === 'function') window.saveLeLanaStore();
+      renderStaffTable();
+      alert('تم إضافة وحفظ المختصة وربطها بالخدمات بنجاح!');
+    }
+  </script>
+</body>
+</html>

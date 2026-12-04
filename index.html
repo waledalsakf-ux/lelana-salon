@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeLana Beauty Lounge | صالون لي لانا للتجميل</title>
+  <!-- ربط ملفات التنسيق -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/booking.css">
+</head>
+<body>
+
+  <!-- رأس الموقع (Header) -->
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="assets/images/logo.jpg" alt="LeLana Beauty Lounge Logo" class="logo-img" onerror="this.onerror=null; this.src='assets/images/lelana-logo.jpg';">
+      <span class="logo-text">LeLana Beauty Lounge</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">عن الصالون</a></li>
+        <li><a href="#services">الخدمات والأسعار</a></li>
+        <li><a href="#staff">المختصات</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+        <li><a href="#booking" class="btn-primary">احجزي موعدك</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- قسم الـ Hero الرئيسي -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>عالم من الفخامة والجمال الهادئ</h1>
+      <p>اكتشفي تجربة استثنائية للعناية والجمال في LeLana Beauty Lounge. نحتفي بأنوثتك بلمسات راقية ومعايير عالمية فاخرة.</p>
+      <a href="#booking" class="btn-primary">احجزي موعدك الآن</a>
+    </div>
+    <div class="hero-image">
+      <img src="assets/images/logo.jpg" alt="LeLana Beauty Lounge" style="max-width: 300px; width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); background: white; padding: 10px;" onerror="this.onerror=null; this.src='assets/images/lelana-logo.jpg';">
+    </div>
+  </section>
+
+  <!-- نبذة عن الصالون -->
+  <section id="about">
+    <h2 class="section-title">عن LeLana Beauty Lounge</h2>
+    <p class="section-subtitle">نؤمن بأن الجمال الحقيقي يكمن في العناية التفصيلية والهدوء الفاخر.</p>
+    <div style="max-width: 800px; margin: 0 auto; text-align: center; color: var(--color-text-light);">
+      <p>يُعد LeLana Beauty Lounge وجهتك الأولى في عدن للتميز والأناقة. وجهة راقية صُممت خصيصاً لتمنحك الراحة والاسترخاء مع أفضل خدمات العناية بالشعر، البشرة، والأظافر بأيدي خبيرات محترفات. نستخدم أرقى المنتجات العالمية ونوفر أجواء هادئة وأنثوية تلبي تطلعات السيدات الباحثات عن الجودة والتميز.</p>
+    </div>
+  </section>
+
+  <!-- الخدمات والأسعار -->
+  <section id="services" style="background-color: var(--color-surface);">
+    <h2 class="section-title">خدماتنا الفاخرة</h2>
+    <p class="section-subtitle">باقات مصممة بعناية لتناسب أسلوب حياتك الراقي</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto;">
+      
+      <div style="background: var(--color-bg); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <h3 style="color: var(--color-primary); font-family: var(--font-heading); margin-bottom: 10px;">قص وتصفيف الشعر</h3>
+        <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 20px;">قصات عصرية وأنيقة مع تسريحات خاصة للمناسبات بأيدي خبيرات الشعر.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+          <span style="color: var(--color-primary);">يبدأ من 15,000 ر.ي</span>
+          <span style="font-size: 0.85rem; color: var(--color-text-light);">45 دقيقة</span>
+        </div>
+      </div>
+
+      <div style="background: var(--color-bg); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <h3 style="color: var(--color-primary); font-family: var(--font-heading); margin-bottom: 10px;">العناية بالبشرة والوجه</h3>
+        <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 20px;">جلسات تنظيف عميق وترطيب بمنتجات عالمية فاخرة لنضارة دائمة.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+          <span style="color: var(--color-primary);">يبدأ من 25,000 ر.ي</span>
+          <span style="font-size: 0.85rem; color: var(--color-text-light);">60 دقيقة</span>
+        </div>
+      </div>
+
+      <div style="background: var(--color-bg); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+        <h3 style="color: var(--color-primary); font-family: var(--font-heading); margin-bottom: 10px;">العناية بالأظافر (مانيكير وباديكير)</h3>
+        <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 20px;">عناية فائقة ونقوش راقية تضفي جمالاً ولمسة ساحرة على أظافرك.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+          <span style="color: var(--color-primary);">يبدأ من 12,000 ر.ي</span>
+          <span style="font-size: 0.85rem; color: var(--color-text-light);">45 دقيقة</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- المختصات -->
+  <section id="staff">
+    <h2 class="section-title">نخبة خبيرات التجميل</h2>
+    <p class="section-subtitle">فريق احترافي كرّس جهوده لإبراز أجمل ما فيك</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; text-align: center;">
+      
+      <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+        <div style="width: 80px; height: 80px; background: var(--color-primary); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-family: var(--font-heading); font-size: 1.5rem;">S</div>
+        <h3 style="color: var(--color-primary); font-family: var(--font-heading); margin-bottom: 5px;">سارة أحمد</h3>
+        <p style="color: var(--color-text-light); font-size: 0.9rem;">كبيرة خبيرات تجميل الشعر والعناية به</p>
+      </div>
+
+      <div style="background: var(--color-surface); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+        <div style="width: 80px; height: 80px; background: var(--color-primary); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-family: var(--font-heading); font-size: 1.5rem;">L</div>
+        <h3 style="color: var(--color-primary); font-family: var(--font-heading); margin-bottom: 5px;">ليلى محمود</h3>
+        <p style="color: var(--color-text-light); font-size: 0.9rem;">أخصائية البشرة والعناية بالوجه</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- قسم نظام الحجز التفاعلي وإدارة الحجوزات -->
+  <section id="booking" style="background-color: var(--color-surface);">
+    <h2 class="section-title">احجزي موعدك الراقي</h2>
+    <p class="section-subtitle">اختاري خدمتك ومختصتك والوقت المناسب لك بكل سهولة</p>
+
+    <div id="booking-wizard-container" class="booking-wrapper">
+      <!-- التبويبات: حجز جديد / إدارة حجزي -->
+      <div class="booking-tabs">
+        <button type="button" class="tab-btn active" data-tab="new-booking">حجز موعد جديد</button>
+        <button type="button" class="tab-btn" data-tab="manage-booking">إدارة / إلغاء حجزي</button>
+      </div>
+
+      <!-- تبويب 1: معالج الحجز الجديد -->
+      <div id="tab-new-booking">
+        <div id="wizard-steps-area">
+          <!-- مؤشر الخطوات الخمس -->
+          <div class="booking-stepper">
+            <div class="step-indicator active" data-step="1">
+              <div class="step-circle">1</div>
+              <span class="step-label">الخدمة</span>
+            </div>
+            <div class="step-indicator" data-step="2">
+              <div class="step-circle">2</div>
+              <span class="step-label">المختصة</span>
+            </div>
+            <div class="step-indicator" data-step="3">
+              <div class="step-circle">3</div>
+              <span class="step-label">التاريخ والوقت</span>
+            </div>
+            <div class="step-indicator" data-step="4">
+              <div class="step-circle">4</div>
+              <span class="step-label">بياناتك</span>
+            </div>
+            <div class="step-indicator" data-step="5">
+              <div class="step-circle">5</div>
+              <span class="step-label">المراجعة</span>
+            </div>
+          </div>
+
+          <!-- الخطوة 1: اختيار الخدمة -->
+          <div class="booking-step-panel active" data-step="1">
+            <h3 class="step-heading">1. اختاري الخدمة المطلوبة</h3>
+            <div id="wizard-services-grid" class="selection-grid"></div>
+          </div>
+
+          <!-- الخطوة 2: اختيار المختصة -->
+          <div class="booking-step-panel" data-step="2">
+            <h3 class="step-heading">2. اختاري المختصة المناسبة</h3>
+            <div id="wizard-staff-grid" class="selection-grid"></div>
+            <div class="step-actions">
+              <button type="button" class="btn-secondary" data-prev-step="1">السابق</button>
+            </div>
+          </div>
+
+          <!-- الخطوة 3: اختيار التاريخ والوقت المتاح -->
+          <div class="booking-step-panel" data-step="3">
+            <h3 class="step-heading">3. اختاري التاريخ والموعد المتاح</h3>
+            <div class="date-input-group">
+              <label for="booking-date-input" class="form-label">تاريخ الزيارة:</label>
+              <input type="date" id="booking-date-input" class="form-control">
+            </div>
+            <label class="form-label">المواعيد المتاحة فعلياً:</label>
+            <div id="slots-status-message"></div>
+            <div id="wizard-time-slots" class="time-slots-grid"></div>
+            <div class="step-actions">
+              <button type="button" class="btn-secondary" data-prev-step="2">السابق</button>
+              <button type="button" class="btn-primary" id="btn-step3-next">التالي</button>
+            </div>
+          </div>
+
+          <!-- الخطوة 4: إدخال بيانات العميلة -->
+          <div class="booking-step-panel" data-step="4">
+            <h3 class="step-heading">4. أدخلي بيانات التواصل</h3>
+            <div style="margin-bottom: 16px;">
+              <label for="customer-name-input" class="form-label">الاسم الكامل *</label>
+              <input type="text" id="customer-name-input" class="form-control" placeholder="أدخلي اسمك الكريم">
+            </div>
+            <div style="margin-bottom: 16px;">
+              <label for="customer-phone-input" class="form-label">رقم الهاتف (يفضل واتساب) *</label>
+              <input type="tel" id="customer-phone-input" class="form-control" placeholder="مثال: 770000000" dir="ltr">
+            </div>
+            <div style="margin-bottom: 16px;">
+              <label for="customer-notes-input" class="form-label">ملاحظات إضافية (اختياري)</label>
+              <textarea id="customer-notes-input" class="form-control" rows="2" placeholder="أي تفاصيل تودين إخبارنا بها قبل الموعد"></textarea>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-secondary" data-prev-step="3">السابق</button>
+              <button type="button" class="btn-primary" id="btn-step4-next">مراجعة الحجز</button>
+            </div>
+          </div>
+
+          <!-- الخطوة 5: مراجعة وتأكيد الحجز -->
+          <div class="booking-step-panel" data-step="5">
+            <h3 class="step-heading">5. مراجعة وتأكيد تفاصيل الحجز</h3>
+            <div id="booking-review-summary" class="summary-box"></div>
+            <div class="step-actions">
+              <button type="button" class="btn-secondary" data-prev-step="4">تعديل البيانات</button>
+              <button type="button" class="btn-primary" id="btn-confirm-booking">تأكيد الحجز نهائياً</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- شاشة تأكيد الحجز والرقم المرجعي -->
+        <div id="booking-success-screen" style="display: none;"></div>
+      </div>
+
+      <!-- تبويب 2: إدارة حجز قائم للعميلة -->
+      <div id="tab-manage-booking" style="display: none;">
+        <h3 class="step-heading">الاستعلام عن حجز قائم أو إلغاؤه</h3>
+        <form id="lookup-booking-form" style="margin-bottom: 25px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+            <div>
+              <label for="lookup-ref-code" class="form-label">الرقم المرجعي للحجز *</label>
+              <input type="text" id="lookup-ref-code" class="form-control" placeholder="مثال: LLN-2026-1234" required dir="ltr">
+            </div>
+            <div>
+              <label for="lookup-phone" class="form-label">رقم الهاتف المسجل *</label>
+              <input type="tel" id="lookup-phone" class="form-control" placeholder="أدخلي رقم هاتفك" required dir="ltr">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">عرض تفاصيل الحجز</button>
+        </form>
+        <div id="lookup-result-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تواصل معنا -->
+  <section id="contact">
+    <h2 class="section-title">تواصل معنا وزورينا</h2>
+    <p class="section-subtitle">نسعد بخدمتك والإجابة عن استفساراتك طوال أيام الأسبوع</p>
+    <div style="text-align: center; color: var(--color-text-light);">
+      <p style="margin-bottom: 10px;">📍 العنوان: مديرية خور مكسر، عدن، اليمن</p>
+      <p style="margin-bottom: 10px;">📞 الهاتف / واتساب: <a id="contact-whatsapp-text" href="#" target="_blank" style="color: inherit; direction: ltr; unicode-bidi: embed;">+967770000000</a></p>
+      <p>⏰ ساعات العمل: يومياً من 10:00 صباحاً وحتى 10:00 مساءً</p>
+    </div>
+  </section>
+
+  <!-- التذييل (Footer) -->
+  <footer>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px;">
+      <img src="assets/images/logo.jpg" alt="LeLana Logo" style="height: 30px;" onerror="this.onerror=null; this.src='assets/images/lelana-logo.jpg';">
+      <span style="font-family: var(--font-heading); font-weight: 700; color: var(--color-primary);">LeLana Beauty Lounge</span>
+    </div>
+    <p>جميع الحقوق محفوظة © 2026 LeLana Beauty Lounge</p>
+  </footer>
+
+  <!-- ملفات الجافاسكريبت وبرمجة ربط رقم الواتساب تلقائياً -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script src="assets/js/manage-booking.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const store = window.LeLanaStore;
+      if (!store || !store.settings) return;
+
+      const whatsappNum = store.settings.whatsapp;
+      const contactPhoneEl = document.getElementById('contact-whatsapp-text');
+      if (contactPhoneEl) {
+        contactPhoneEl.textContent = '+' + whatsappNum;
+        contactPhoneEl.setAttribute('href', 'https://wa.me/' + whatsappNum);
+      }
+    });
+  </script>
+</body>
+</html>
